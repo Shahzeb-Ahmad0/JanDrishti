@@ -1,0 +1,11 @@
+node_modules/
+dist/
+target/
+.idea/
+.vscode/
+*.iml
+local.properties
+.env
+.env.*
+*.log
+*.zip

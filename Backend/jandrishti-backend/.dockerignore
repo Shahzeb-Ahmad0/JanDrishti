@@ -1,0 +1,8 @@
+target/
+.idea/
+.git/
+local.properties
+.env
+.env.*
+*.iml
+*.zip
