@@ -1,5 +1,6 @@
 import { useContext, useEffect } from "react";
 import { Outlet, useMatch } from "react-router-dom";
+import ServerNotice from "../common/ServerNotice";
 
 import Sidebar from "./Sidebar";
 import Navbar from "./Navbar";
@@ -154,6 +155,9 @@ function DashboardLayout() {
 
         <Footer />
       </div>
+
+      <ServerNotice loading={loading} />
+      
     </div>
   );
 }

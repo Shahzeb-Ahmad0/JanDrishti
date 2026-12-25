@@ -35,6 +35,10 @@ function CensusProvider({ children }) {
   useEffect(() => {
     let active = true;
     let timer;
+    let retryCount = 0;
+
+    const maxRetries = 30;
+    const retryDelay = 10000;
 
     async function loadData(initial = true) {
       if (initial) {
@@ -66,22 +70,33 @@ function CensusProvider({ children }) {
         setMonitorStatus(monitor);
         setRefreshError("");
 
+        retryCount = 0;
+        setLoading(false);
+
         timer = setTimeout(() => loadData(false), 60000);
-      } catch (err) {
+     } catch (err) {
         if (!active) return;
 
         console.error("Census API error:", err);
 
         if (initial) {
+          if (retryCount < maxRetries) {
+            retryCount++;
+
+            timer = setTimeout(() => {
+              loadData(true);
+            }, retryDelay);
+
+            return;
+          }
+
           setError("Unable to connect to the census backend.");
+          setLoading(false);
+
         } else {
           setRefreshError("Unable to refresh Census 2027 data.");
 
           timer = setTimeout(() => loadData(false), 60000);
-        }
-      } finally {
-        if (active && initial) {
-          setLoading(false);
         }
       }
     }
